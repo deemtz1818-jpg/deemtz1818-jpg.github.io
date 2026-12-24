@@ -1,0 +1,9 @@
+{
+  "name": "CFL 27",
+  "short_name": "CFL 27",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#10142b",
+  "theme_color": "#10142b",
+  "icons": []
+}
