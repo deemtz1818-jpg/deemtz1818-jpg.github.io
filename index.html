@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CFL 27</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%23ffc83d%22/><text x=%2216%22 y=%2222%22 text-anchor=%22middle%22 font-size=%2216%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22%2310142b%22>27</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">GF</span>
+        <div>
+          <h1>CFL 27</h1>
+          <p>COLLEGE FOOTBALL + PRO FOOTBALL</p>
+        </div>
+      </div>
+      <div class="top-controls">
+        <button id="scorebugButton" class="icon-button" type="button" aria-label="Change scorebug layout">BUG: CLASSIC</button>
+        <button id="soundButton" class="icon-button" type="button" aria-label="Toggle sound">SOUND: ON</button>
+      </div>
+    </header>
+
+    <section id="menu" class="screen menu-screen">
+      <div class="menu-copy">
+        <p class="eyebrow">EXHIBITION MODE</p>
+        <h2>MAKE IT<br><span>GAME DAY</span></h2>
+      </div>
+
+      <div class="team-picker">
+        <label for="teamSelect">HOME TEAM · USER</label>
+        <div class="select-wrap">
+          <select id="teamSelect"></select>
+        </div>
+        <label for="cpuSelect">AWAY TEAM · CPU</label>
+        <div class="select-wrap">
+          <select id="cpuSelect"></select>
+        </div>
+        <button id="playButton" class="primary-button" type="button">
+          <span>EXHIBITION KICKOFF</span>
+          <b>▶</b>
+        </button>
+      </div>
+
+      <div class="stadium-art" aria-hidden="true">
+        <div class="stadium-lights"><i></i><i></i></div>
+        <div class="field-lines"></div>
+        <div class="players">
+          <div class="runner"><span class="helmet"></span><span class="body"></span></div>
+          <div class="tackler"><span class="helmet"></span><span class="body"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="screen game-screen" hidden>
+      <div class="field-shell">
+        <div class="field-view">
+          <canvas id="field" width="1280" height="720" aria-label="Football field"></canvas>
+          <div class="field-hud">
+            <span id="fieldPosition">TEX OWN 25</span>
+          </div>
+          <div class="controls-hint"><b>WASD / ARROWS</b> MOVE <span>·</span> <b>Q/E</b> TARGET <span>·</span> <b>SPACE</b> THROW <span>·</span> DRAG FROM QB</div>
+          <div class="scoreboard bug-classic" aria-label="Live game scorebug">
+            <div class="score-team home-team">
+              <span id="homePossession" class="possession-dot"></span>
+              <span id="homeLogo" class="team-logo" aria-label="Home team logo">TEX</span>
+              <div class="score-team-name"><small id="homeTeamName">TEXAS</small><b id="homeAbbr">TEX</b></div>
+              <strong id="homeScore">0</strong>
+            </div>
+            <div class="game-clock">
+              <span><i id="quarter">1ST QTR</i><b id="bugDown">1ST &amp; 10</b></span>
+              <strong id="clock">05:00</strong>
+              <small id="playClock">PLAY CLOCK 25</small>
+            </div>
+            <div class="score-team away-team">
+              <strong id="awayScore">0</strong>
+              <div class="score-team-name"><small id="awayTeamName">OKLAHOMA</small><b id="awayAbbr">OU</b></div>
+              <span id="awayLogo" class="team-logo" aria-label="Away team logo">OU</span>
+              <span id="awayPossession" class="possession-dot"></span>
+            </div>
+            <div class="nfl-situation">
+              <b id="nflDown">1ST &amp; 10</b>
+              <small id="nflPlayClock">PLAY CLOCK 25</small>
+            </div>
+            <div class="scorebug-ribbon">CFL 27 <span>·</span> EXHIBITION</div>
+          </div>
+          <div id="touchdownOverlay" class="touchdown-overlay" role="status" aria-live="polite" hidden>
+            <div class="touchdown-card">
+              <span id="touchdownLogo" class="touchdown-logo">TEX</span>
+              <strong class="touchdown-title">TOUCHDOWN!!!</strong>
+              <span id="touchdownDetails" class="touchdown-details">TEXAS · 7 POINTS</span>
+              <div class="nfl-touchdown-marks" aria-hidden="true">
+                <span id="nflTouchdownHomeLogo" class="nfl-touchdown-team">TEX</span>
+                <span id="nflTouchdownAwayLogo" class="nfl-touchdown-team">OU</span>
+              </div>
+            </div>
+          </div>
+          <div id="pauseOverlay" class="pause-overlay" hidden>
+            <span>GAME PAUSED</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <div id="possession" class="possession">TEX BALL</div>
+        <div id="gameStatus" class="down-info">EXHIBITION · 4 × 5:00</div>
+        <button id="pauseButton" class="icon-button" type="button">Ⅱ PAUSE</button>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" hidden></div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
